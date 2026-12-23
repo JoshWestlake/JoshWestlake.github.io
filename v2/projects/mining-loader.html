@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Autonomous Mining Loader Robot | Joshua Westlake</title>
+<meta name="description" content="A fully autonomous line-following robot that replicates the self-driving digging trucks used in modern mining.">
+<meta name="robots" content="noindex">
+<link rel="icon" type="image/png" href="../assets/img/favicon.png">
+<link rel="apple-touch-icon" href="../assets/img/touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Autonomous Mining Loader Robot | Joshua Westlake">
+<meta property="og:description" content="A fully autonomous line-following robot that replicates the self-driving digging trucks used in modern mining.">
+<meta property="og:image" content="https://joshwestlake.github.io/assets/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../assets/css/fonts.css">
+<link rel="stylesheet" href="../assets/css/base.css">
+<link rel="stylesheet" href="../assets/css/project.css">
+<script src="../assets/js/site.js" defer></script>
+<script src="../assets/js/project.js" defer></script>
+</head>
+<body>
+<div class="stage">
+<header class="site-header">
+<a class="site-logo" href="../index.html" aria-label="Joshua Westlake, home"><img src="../assets/img/name-blue.png" alt="" width="777" height="196"></a>
+<button class="menu-btn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="site-nav"><span></span></button>
+<nav class="site-nav" id="site-nav" aria-label="Main">
+<a href="../builds.html" aria-current="page">BUILDS</a>
+<a href="../experience.html">EXPERIENCE</a>
+<a href="https://joshwestlake.github.io/MyPortfolio/Josh%20Westlake%20Official%20CV.pdf" target="_blank" rel="noopener">RESUME (PDF)</a>
+</nav>
+</header>
+<main class="project">
+<div class="project__head">
+<div class="project__bar">
+<h1 class="project__title project__title--long">AUTONOMOUS MINING LOADER ROBOT</h1>
+</div>
+<ul class="project__tags">
+<li>SolidWorks</li>
+<li>PID Control</li>
+<li>Line Following</li>
+<li>ItsyBitsy Microcontroller</li>
+<li>Infrared Sensor</li>
+<li>Servo Motor</li>
+</ul>
+</div>
+
+<div class="gallery gallery--multi">
+<div class="gallery__panel">
+<div class="gallery__photos">
+<img class="gallery__photo is-on" src="../assets/img/mining-loader-raised.webp" alt="Mining loader with its bucket raised" width="856" height="574">
+<img class="gallery__photo" src="../assets/img/mining-loader-lowered.webp" alt="Mining loader with its bucket lowered to the ground" width="779" height="946" loading="lazy">
+<img class="gallery__photo" src="../assets/img/mining-loader-early.webp" alt="Early version of the robot before the loader arm was fitted" width="1149" height="1282" loading="lazy">
+</div>
+</div>
+<div class="gallery__thumbs">
+<button class="gallery__thumb" type="button" aria-pressed="true" aria-label="Show photo: Bucket up"><img src="../assets/img/mining-loader-raised.webp" alt="" width="856" height="574"><span>Bucket up</span></button>
+<button class="gallery__thumb" type="button" aria-pressed="false" aria-label="Show photo: Bucket down"><img src="../assets/img/mining-loader-lowered.webp" alt="" width="779" height="946"><span>Bucket down</span></button>
+<button class="gallery__thumb" type="button" aria-pressed="false" aria-label="Show photo: Early build"><img src="../assets/img/mining-loader-early.webp" alt="" width="1149" height="1282"><span>Early build</span></button>
+</div>
+</div>
+
+<section class="project__section">
+<h2>PROJECT OVERVIEW</h2>
+<p>A fully autonomous mobile robot designed to replicate the self-driving digging trucks used in modern mining operations. The goal was to demonstrate the viability of autonomous technology in improving efficiency and safety within mining environments.</p>
+</section>
+<section class="project__section">
+<h2>CONTROLS + HARDWARE</h2>
+<p>The robot follows a line using a PID controller tuned with the Ziegler-Nichols method, while open-loop control handles intersections. An ItsyBitsy microcontroller reads reflective object sensors and an infrared distance sensor, and drives the DC motors and servo motors.</p>
+</section>
+<section class="project__section">
+<h2>RESULTS</h2>
+<p>Real-time sensor data feeds the control algorithms, so the robot can navigate and carry out its task on its own. The final prototype achieved an 80% success rate in item collection and transportation, simulating the work of autonomous digging trucks.</p>
+</section>
+</main>
+</div>
+</body>
+</html>

@@ -1,0 +1,117 @@
+/* Experience page. One set of entries: on desktop each entry's panel sits in the
+   right-hand area, on phones it opens in place under its tile. */
+
+/* ---------- colour themes ---------- */
+.titan     { --deep:#a94a06; --hi:#ff8a1f; --tint:#ffd9b5 }
+.opg       { --deep:#1c4a0c; --hi:#3f8a18; --tint:#d3f5bb }
+.autodrive { --deep:#8a0f1d; --hi:#d92a3c; --tint:#ffc7cc }
+.durham    { --deep:#005085; --hi:#1c8fd6; --tint:#c2e6ff }
+.queens    { --deep:#0a1c46; --hi:#2d55a8; --tint:#9fc1ff }
+
+/* ---------- shared by both layouts ---------- */
+.xp, .xp * { box-sizing:border-box }
+.xp { color:#f5f6f8; font-family:'Barlow Condensed',sans-serif }
+.xp-head { display:flex; align-items:center; margin:0; font-weight:700; letter-spacing:.14em }
+.xp-head::after { content:""; flex:1; background:#2f7bff }
+
+.tile {
+  display:flex; align-items:center; width:100%; margin:0; text-align:left;
+  border:0 solid transparent; border-radius:0; background:#171a22; color:#f5f6f8;
+  font-family:inherit; letter-spacing:normal; cursor:pointer; -webkit-tap-highlight-color:transparent;
+}
+.tile:focus-visible { outline:3px solid #fff; outline-offset:-3px }
+.tile-logo { flex:none; display:block }
+.tile-logo img, .panel-logo img { display:block; width:100%; height:100%; object-fit:contain }
+.tile-text { white-space:nowrap }
+.tile-text > span { display:block }
+.tile-name { font-family:Barlow,sans-serif; font-weight:700 }
+.tile-role { font-weight:700; color:#5f9bff }
+.tile-date { font-weight:600; color:#c9cfdb }
+.tile .logo-on { display:none }
+
+.is-on .tile { background:var(--deep); border-color:var(--hi) }
+.is-on .tile-role { color:#fff }
+.is-on .tile-date { color:#eef1f7 }
+.is-on .logo-off { display:none }
+.is-on .tile .logo-on { display:block }
+
+.panel { overflow:hidden; background:var(--deep) }
+.panel::before {
+  content:""; position:absolute; inset:0;
+  background:repeating-linear-gradient(115deg,transparent 0 var(--s1),rgba(255,255,255,.07) var(--s1) var(--s2));
+}
+.panel::after { content:""; position:absolute; background:var(--hi); transform:rotate(-4deg) }
+.panel > * { position:relative; z-index:1 }
+.panel p, .panel .panel-role, .panel ul, .panel li { margin:0; padding:0 }
+.panel-list { list-style:none }
+.panel-list li { display:flex; align-items:baseline; font-family:Barlow,sans-serif; font-weight:500; line-height:1.5 }
+.panel-list li::before { content:""; flex:none; background:var(--tint); transform:skewX(-20deg) }
+
+/* ---------- desktop ---------- */
+@media (min-width:1024px) {
+  .xp { position:absolute; left:calc(44*var(--u)); top:calc(100*var(--u)); width:calc(1192*var(--u)); height:calc(632*var(--u)) }
+  .xp-head { width:calc(424*var(--u)); height:calc(26*var(--u)); margin-bottom:calc(6*var(--u)); gap:calc(12*var(--u)); font-size:calc(21*var(--u)); line-height:calc(26*var(--u)) }
+  .xp-head::after { height:calc(3*var(--u)) }
+  .xp-edu { margin-top:calc(22*var(--u)); margin-bottom:calc(8*var(--u)) }
+
+  .tile { width:calc(424*var(--u)); height:calc(104*var(--u)); gap:calc(16*var(--u)); padding:0 0 0 calc(8*var(--u)); border-left-width:calc(8*var(--u)) }
+  .entry + .entry { margin-top:calc(8*var(--u)) }
+  .tile-logo { width:calc(82*var(--u)); height:calc(82*var(--u)) }
+  .tile-name { font-size:calc(24*var(--u)); line-height:1.2 }
+  .tile-role { font-size:calc(19*var(--u)); line-height:1.25 }
+  .tile-date { font-size:calc(17*var(--u)); line-height:1.25 }
+
+  .panel {
+    --s1:calc(46*var(--u)); --s2:calc(49*var(--u));
+    position:absolute; left:calc(448*var(--u)); top:0; width:calc(744*var(--u)); height:calc(632*var(--u));
+    opacity:0; visibility:hidden; transition:opacity .2s, visibility 0s .2s;
+  }
+  .is-on .panel { opacity:1; visibility:visible; transition:opacity .2s, visibility 0s }
+  .panel::after { left:calc(-60*var(--u)); bottom:calc(-228*var(--u)); width:calc(1000*var(--u)); height:calc(250*var(--u)) }
+  .panel > * { position:absolute; left:calc(36*var(--u)) }
+  .panel .panel-logo { left:auto; right:calc(32*var(--u)); top:calc(24*var(--u)); width:calc(104*var(--u)); height:calc(104*var(--u)) }
+  .panel-date { top:calc(40*var(--u)); font-size:calc(23*var(--u)); line-height:normal; font-weight:700; letter-spacing:.05em; color:var(--tint) }
+  .panel-org { top:calc(73.6*var(--u)); width:calc(530*var(--u)); font-size:calc(22*var(--u)); line-height:1.25; font-weight:600; color:#eef1f7 }
+  .panel-role { top:calc(142*var(--u)); white-space:nowrap; font-family:Barlow,sans-serif; font-size:calc(32*var(--u)); line-height:1.2; font-weight:700 }
+  .panel-list { top:calc(212*var(--u)); width:calc(672*var(--u)) }
+  .panel-list li { gap:calc(10*var(--u)); font-size:calc(22*var(--u)) }
+  .panel-list li + li { margin-top:calc(14*var(--u)) }
+  .panel-list li::before { width:calc(12*var(--u)); height:calc(8*var(--u)) }
+}
+
+/* ---------- phone ---------- */
+@media (max-width:1023.98px) {
+  .xp { max-width:560px; margin:0 auto; padding:6px 14px 20px; overflow-anchor:none }
+  .xp-head { gap:10px; padding:14px 0 8px; font-size:21px; line-height:26px }
+  .xp-head::after { height:3px }
+
+  .entry { margin-bottom:6px }
+  .tile { height:92px; gap:12px; padding:0 10px 0 4px; border-left-width:7px }
+  .tile-logo { width:64px; height:64px }
+  .tile-name { font-size:20px; line-height:1.25 }
+  .tile-role { font-size:17px; line-height:1.3 }
+  .tile-date { font-size:16px; line-height:1.25 }
+
+  .panel { --s1:46px; --s2:49px; display:none; position:relative; border-left:7px solid var(--hi); padding:2px 14px 44px 12px }
+  .is-on .panel { display:block }
+  .panel::after { left:-30px; bottom:-62px; width:calc(100% + 105px); height:80px }
+  .panel-logo, .panel-date, .panel-role, .panel-org.same { display:none }
+  .panel .panel-org { margin-bottom:12px; font-size:17px; line-height:1.3; font-weight:600; color:var(--tint) }
+  .panel-list li { gap:10px; font-size:15px }
+  .panel .panel-list li { margin-bottom:10px }
+  .panel-list li::before { width:12px; height:8px }
+}
+@media (max-width:350px) {
+  .tile { gap:10px }
+  .tile-logo { width:56px; height:56px }
+  .tile-role { font-size:15px }
+}
+
+/* Without JavaScript nothing can switch, so phones show every entry open. */
+@media (scripting:none) and (max-width:1023.98px) {
+  .panel { display:block }
+}
+
+@media (prefers-reduced-motion:reduce) {
+  .panel, .is-on .panel { transition:none }
+}

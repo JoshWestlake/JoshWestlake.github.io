@@ -1,0 +1,54 @@
+/* Builds page: nine tiles. N * var(--u) = desktop design px, N * var(--p) = phone design px. */
+.builds{display:grid}
+.card{position:relative;display:block;overflow:hidden;background:var(--panel);-webkit-tap-highlight-color:transparent}
+.c-blue{--c:var(--blue);--deep:var(--blue-dark)}
+.c-amber{--c:var(--amber);--deep:var(--amber-dark)}
+.c-green{--c:var(--green);--deep:var(--green-dark)}
+.c-cyan{--c:var(--cyan);--deep:var(--cyan-dark)}
+.icon,.name{position:absolute}
+.name{font-weight:900;font-style:italic;text-align:center}
+.real{display:none}
+
+/* Phone: icons only, two columns, last tile full width */
+@media (max-width:1023.98px){
+  .builds{--p:clamp(.8px,100vw/390,1.4545px);width:calc(374*var(--p));margin:0 auto;padding:6px 0 calc(10*var(--p));grid-template-columns:1fr 1fr;gap:calc(8*var(--p))}
+  .builds li:last-child{grid-column:1/-1}
+  .card{height:calc(150*var(--p))}
+  .icon{left:50%;top:calc(10*var(--p));width:calc(128*var(--p));height:calc(96*var(--p));margin-left:calc(-64.5*var(--p))}
+  .builds li:last-child .icon{margin-left:calc(-64*var(--p))}
+  .name{left:calc(4*var(--p));right:calc(4*var(--p));bottom:calc(6*var(--p));height:calc(36*var(--p));display:flex;align-items:center;justify-content:center;font-size:calc(20*var(--p));line-height:1.05}
+  .long .name{font-size:calc(17*var(--p))}
+}
+
+/* Desktop: 3 x 3, the icon swaps for the real photo on hover or keyboard focus */
+@media (min-width:1024px){
+  .builds{position:absolute;left:calc(44*var(--u));top:calc(112*var(--u));grid-template-columns:repeat(3,calc(388*var(--u)));gap:calc(14*var(--u))}
+  .card{height:calc(202*var(--u));border:calc(3*var(--u)) solid transparent;transition:transform .18s,border-color .18s}
+  .rest,.real{position:absolute;inset:0;transition:opacity .25s}
+  .icon{left:calc(112*var(--u));top:calc(16*var(--u));width:calc(164*var(--u));height:calc(123*var(--u))}
+  .name{left:0;right:0;bottom:calc(14*var(--u));font-size:calc(25*var(--u))}
+  .name br{display:none}
+
+  .real{display:block;opacity:0;background:repeating-linear-gradient(115deg,transparent 0 calc(46*var(--u)),rgba(255,255,255,.07) calc(46*var(--u)) calc(49*var(--u))),var(--deep)}
+  .real::before{content:"";position:absolute;left:calc(-40*var(--u));bottom:calc(-62*var(--u));width:calc(480*var(--u));height:calc(104*var(--u));background:var(--c);transform:rotate(-7deg)}
+  .real img{position:absolute;left:calc(184*var(--u));top:calc(10*var(--u));width:calc(194*var(--u));height:calc(182*var(--u));max-width:none;object-fit:contain;filter:drop-shadow(0 calc(12*var(--u)) calc(10*var(--u)) rgba(0,0,0,.6))}
+  .title,.bar,.fact{position:absolute;left:calc(16*var(--u))}
+  .title{top:calc(18*var(--u));font-size:calc(30*var(--u));line-height:1;font-weight:900;font-style:italic;text-shadow:0 calc(2*var(--u)) calc(10*var(--u)) rgba(0,0,0,.8)}
+  .bar{top:calc(86*var(--u));width:calc(56*var(--u));height:calc(5*var(--u));background:var(--c);transform:skewX(-20deg)}
+  .one-line .bar{top:calc(56*var(--u))}
+  .fact{top:calc(112*var(--u));display:flex;align-items:center;gap:calc(8*var(--u));font-size:calc(18*var(--u));font-weight:700;white-space:nowrap;text-shadow:0 calc(2*var(--u)) calc(8*var(--u)) rgba(0,0,0,.8)}
+  .fact.two{top:calc(138*var(--u))}
+  .fact::before{content:"";width:calc(11*var(--u));height:calc(7*var(--u));background:var(--c);transform:skewX(-20deg)}
+  .long .title{font-size:calc(25*var(--u))}
+  .long .real img{left:calc(214*var(--u));width:calc(166*var(--u))}
+
+  .card:focus-visible{transform:translateY(calc(-4*var(--u)));border-color:var(--c)}
+  .card:focus-visible .real{opacity:1}
+  .card:focus-visible .rest{opacity:0}
+}
+/* Real pointers only, so a photo never sticks after a tap on a touch screen */
+@media (min-width:1024px) and (hover:hover){
+  .card:hover{transform:translateY(calc(-4*var(--u)));border-color:var(--c)}
+  .card:hover .real{opacity:1}
+  .card:hover .rest{opacity:0}
+}
