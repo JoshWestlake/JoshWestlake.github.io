@@ -31,7 +31,10 @@
 
   .real{display:block;opacity:0;background:repeating-linear-gradient(115deg,transparent 0 calc(46*var(--u)),rgba(255,255,255,.07) calc(46*var(--u)) calc(49*var(--u))),var(--deep)}
   .real::before{content:"";position:absolute;left:calc(-40*var(--u));bottom:calc(-62*var(--u));width:calc(480*var(--u));height:calc(104*var(--u));background:var(--c);transform:rotate(-7deg)}
-  .real img{position:absolute;left:calc(184*var(--u));top:calc(10*var(--u));width:calc(194*var(--u));height:calc(182*var(--u));max-width:none;object-fit:contain;filter:drop-shadow(0 calc(12*var(--u)) calc(10*var(--u)) rgba(0,0,0,.6))}
+  .real img{position:absolute;left:calc(184*var(--u));top:calc(10*var(--u));width:calc(194*var(--u));height:calc(182*var(--u));max-width:none;object-fit:contain}
+  /* soft shadow as a real image (iPhones and iPads cut CSS-made shadows off at the image box): the photo box plus 42 design px
+     on every side. Baked from the photo, so make img/shadows/<name>-tile.webp again if a photo changes. */
+  .real .shade{left:calc(142*var(--u));top:calc(-32*var(--u));width:calc(278*var(--u));height:calc(266*var(--u));object-fit:fill}
   .title,.bar,.fact{position:absolute;left:calc(16*var(--u))}
   .title{top:calc(18*var(--u));font-size:calc(30*var(--u));line-height:1;font-weight:900;font-style:italic;text-shadow:0 calc(2*var(--u)) calc(10*var(--u)) rgba(0,0,0,.8)}
   .bar{top:calc(86*var(--u));width:calc(56*var(--u));height:calc(5*var(--u));background:var(--c);transform:skewX(-20deg)}
@@ -41,6 +44,7 @@
   .fact::before{content:"";width:calc(11*var(--u));height:calc(7*var(--u));background:var(--c);transform:skewX(-20deg)}
   .long .title{font-size:calc(25*var(--u))}
   .long .real img{left:calc(214*var(--u));width:calc(166*var(--u))}
+  .long .real .shade{left:calc(172*var(--u));width:calc(250*var(--u))}
 
   .card:focus-visible{transform:translateY(calc(-4*var(--u)));border-color:var(--c)}
   .card:focus-visible .real{opacity:1}

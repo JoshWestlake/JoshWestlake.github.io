@@ -1,9 +1,13 @@
-.blue{--c:var(--blue);--d:var(--blue-dark);--glow:#2f7bff66}
-.amber{--c:var(--amber);--d:var(--amber-dark);--glow:#ffa41b66}
-.green{--c:var(--green);--d:var(--green-dark);--glow:transparent}
-.cyan{--c:var(--cyan);--d:var(--cyan-dark);--glow:#22c8e866}
+.blue{--c:var(--blue);--d:var(--blue-dark)}
+.amber{--c:var(--amber);--d:var(--amber-dark)}
+.green{--c:var(--green);--d:var(--green-dark)}
+.cyan{--c:var(--cyan);--d:var(--cyan-dark)}
 
 .headshot img,.shot{position:absolute;object-fit:contain;object-position:bottom}
+/* .shade: the cut-out's soft shadow (and glow) as a real image, because iPhones cut CSS-made shadows off at the
+   image box. It is baked from the cut-out, drawn --p design px larger than .shot on every side: if a cut-out or
+   its --w/--h changes, its files in img/shadows/ must be made again. */
+.shade{position:absolute;max-width:none;pointer-events:none}
 .role,.company{font-weight:700}
 .school{font-weight:600;line-height:1.25;color:var(--mute)}
 .proj{display:block}
@@ -18,7 +22,7 @@
 
 /* phone: --k is the design pixel, the 390px design scales from 320 up to a 560px column */
 @media (max-width:1023.98px){
-  main{--k:min(100vw/390,1.436px);display:block;overflow:hidden}
+  main{--k:min(100vw/390,1.436px);display:block;overflow:hidden;overflow:clip} /* clip: the shadows past the screen edge can never be scrolled to */
   .profile{position:relative;height:calc(144*var(--k));margin:0 var(--side)}
   .headshot img{left:calc(2*var(--k));top:calc(2*var(--k));width:calc(150*var(--k));height:calc(130*var(--k))}
   .who{position:absolute;left:calc(160*var(--k));top:calc(18*var(--k));width:calc(216*var(--k))}
@@ -38,11 +42,13 @@
   .copy li{display:flex;align-items:center;gap:calc(9*var(--k));height:calc(24*var(--k));margin-bottom:calc(6*var(--k));
     font-size:calc(20*var(--k));font-weight:700}
   .copy li .slant{width:calc(12*var(--k));height:calc(8*var(--k))}
-  .shot{--r:6;right:calc(var(--side) + var(--r)*var(--k));object-position:right bottom;filter:drop-shadow(0 14px 12px rgba(0,0,0,.6))}
-  .blue .shot{top:calc(64*var(--k));width:calc(204*var(--k));height:calc(168*var(--k))}
-  .amber .shot{top:calc(62*var(--k));width:calc(200*var(--k));height:calc(172*var(--k))}
-  .green .shot{--r:4;top:calc(82*var(--k));width:calc(186*var(--k));height:calc(146*var(--k))}
-  .cyan .shot{top:calc(68*var(--k));width:calc(182*var(--k));height:calc(166*var(--k))}
+  .proj{--r:6;--p:50}
+  .shot{right:calc(var(--side) + var(--r)*var(--k));top:calc(var(--y)*var(--k));width:calc(var(--w)*var(--k));height:calc(var(--h)*var(--k));object-position:right bottom}
+  .shade{right:calc(var(--side) + (var(--r) - var(--p))*var(--k));top:calc((var(--y) - var(--p))*var(--k));width:calc((var(--w) + 2*var(--p))*var(--k));height:calc((var(--h) + 2*var(--p))*var(--k))}
+  .proj.blue{--y:64;--w:204;--h:168}
+  .proj.amber{--y:62;--w:200;--h:172}
+  .proj.green{--r:4;--y:82;--w:186;--h:146}
+  .proj.cyan{--y:68;--w:182;--h:166}
   .proj:focus-visible{outline:none}
   .proj:focus-visible h2{outline:3px solid var(--ink);outline-offset:2px}
 
@@ -54,6 +60,8 @@
 }
 
 @media (min-width:1024px){
+  /* same for the shadows past the right edge of the window */
+  @supports (overflow:clip){html{overflow-x:hidden}body{overflow-x:clip}}
   .swap{opacity:0;transition:opacity .35s}
   .swap.on{opacity:1}
   .site-logo img{position:absolute;inset:0}
@@ -76,11 +84,13 @@
   .copy h2{font-size:calc(66*var(--u));line-height:.95}
   .bar{width:calc(90*var(--u));height:calc(7*var(--u));margin:calc(18*var(--u)) 0 calc(12*var(--u))}
   .copy p{font-family:Barlow,sans-serif;font-weight:500;font-size:calc(21*var(--u));line-height:1.5}
-  .shot{filter:drop-shadow(0 calc(26*var(--u)) calc(22*var(--u)) rgba(0,0,0,.65)) drop-shadow(0 0 calc(26*var(--u)) var(--glow))}
-  .blue .shot{left:calc(800*var(--u));top:calc(98*var(--u));width:calc(470*var(--u));height:calc(444*var(--u))}
-  .amber .shot{left:calc(830*var(--u));top:calc(102*var(--u));width:calc(420*var(--u));height:calc(442*var(--u))}
-  .green .shot{left:calc(780*var(--u));top:calc(262*var(--u));width:calc(490*var(--u));height:calc(292*var(--u))}
-  .cyan .shot{left:calc(800*var(--u));top:calc(186*var(--u));width:calc(466*var(--u));height:calc(384*var(--u))}
+  .proj{--p:120}
+  .shot{left:calc(var(--x)*var(--u));top:calc(var(--y)*var(--u));width:calc(var(--w)*var(--u));height:calc(var(--h)*var(--u))}
+  .shade{left:calc((var(--x) - var(--p))*var(--u));top:calc((var(--y) - var(--p))*var(--u));width:calc((var(--w) + 2*var(--p))*var(--u));height:calc((var(--h) + 2*var(--p))*var(--u))}
+  .proj.blue{--x:800;--y:98;--w:470;--h:444}
+  .proj.amber{--x:830;--y:102;--w:420;--h:442}
+  .proj.green{--x:780;--y:262;--w:490;--h:292}
+  .proj.cyan{--x:800;--y:186;--w:466;--h:384}
   .proj:focus-visible{outline:none}
   .proj:focus-visible .panel{outline:3px solid var(--ink);outline-offset:3px}
 
