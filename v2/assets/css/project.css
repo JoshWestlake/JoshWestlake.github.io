@@ -56,7 +56,7 @@
   .project__github svg{width:34px;height:34px}
   .project__tags{display:none}
 
-  .gallery__panel{height:clamp(270px,84.6vw,440px)}
+  .gallery__panel{aspect-ratio:1}
   .gallery__photos{inset:14px}
   .gallery__thumbs{gap:6px;padding-top:8px}
   .gallery__thumb{width:calc((100% - 30px)/6);height:58px}
