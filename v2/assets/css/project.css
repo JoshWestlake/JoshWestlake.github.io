@@ -7,11 +7,11 @@
 .gallery__panel{position:relative;overflow:hidden;background:#0a1c46}
 .gallery__panel::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,transparent 0 46px,rgba(255,255,255,.07) 46px 49px)}
 .gallery__panel::after{content:"";position:absolute;left:-10%;bottom:-18%;width:144%;height:51.5%;background:#2f7bff;transform:rotate(-8deg)}
-.gallery__photos{position:absolute;z-index:1}
+.gallery__photos{position:absolute;z-index:1;top:50%;left:50%;aspect-ratio:1;transform:translate(-50%,-50%);background:#0a0b0f}
 /* The whole photo, as large as fits; the panel's pattern is the frame around it. */
 .gallery__photo{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;visibility:hidden}
 .gallery__photo.is-on{visibility:visible}
-.gallery__thumbs{display:flex}
+.gallery__thumbs{display:flex;justify-content:center}
 .gallery__thumb{position:relative;display:block;flex:none;overflow:hidden;background:#171a22;-webkit-tap-highlight-color:transparent}
 .gallery__thumb img{width:100%;height:100%;object-fit:cover}
 /* white bar under the current one, with a dark gap above it */
@@ -38,7 +38,7 @@
   .gallery__panel{height:100%}
   .gallery--multi .gallery__panel{height:calc(528*var(--u))}
   .gallery__panel::before{background:repeating-linear-gradient(115deg,transparent 0 calc(46*var(--u)),rgba(255,255,255,.07) calc(46*var(--u)) calc(49*var(--u)))}
-  .gallery__photos{inset:calc(22*var(--u))}
+  .gallery__photos{height:calc(100% - 44*var(--u));box-shadow:0 0 0 calc(6*var(--u)) #0a0b0f}
   .gallery__thumbs{gap:calc(8*var(--u));margin-top:calc(8*var(--u))}
   .gallery__thumb{width:calc(520*var(--u)/6);height:calc(86*var(--u))}
   .gallery__thumb[aria-pressed="true"]::after{height:calc(6*var(--u));box-shadow:0 calc(-5*var(--u)) 0 #0a0b0f}
@@ -57,7 +57,7 @@
   .project__tags{display:none}
 
   .gallery__panel{aspect-ratio:1}
-  .gallery__photos{inset:14px}
+  .gallery__photos{height:calc(100% - 28px);box-shadow:0 0 0 4px #0a0b0f}
   .gallery__thumbs{gap:6px;padding-top:8px}
   .gallery__thumb{width:calc((100% - 30px)/6);height:58px}
 
